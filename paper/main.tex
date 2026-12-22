@@ -1,0 +1,871 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\loc}{\mathrm{loc}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+
+\title[Level sets of the planar DGFF]{Intermediate level sets of the planar discrete Gaussian free field at every subcritical level}
+
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership). \textit{E-mail}: \texttt{yitzchak.shmalo@mail.huji.ac.il}}
+
+\subjclass[2020]{60G15, 60G60, 60G57, 82B41}
+\keywords{Discrete Gaussian free field, level sets, Gaussian multiplicative chaos, Liouville quantum gravity, rate of convergence}
+
+\begin{document}
+
+\begin{abstract}
+We prove that the number of points where the discrete Gaussian free field on a square of side $N$ exceeds $2\sqrt g\,\lambda\log N$, $g=2/\pi$, normalized as in the limit theorem of Biskup and Louidor, has an expansion to every order in $1/\log N$ for every $0<\lambda<1$. The expansion holds in $L^p$ for every $p<1/\lambda^2$, in a coupling of all the fields with one continuum free field. Its coefficients are derivatives in the level of the limiting mass, which is almost surely a Liouville quantum gravity mass of the continuum field. The Wasserstein-$1$ distance to the limit law is of exact order $1/\log N$. We also determine the asymptotics of the upper tail at thresholds up to any power of $\log N$. An earlier second moment proof covers $\lambda<1/\sqrt2$. Here the exponential masses are centred conditionally on the field along mesoscopic lines, and fractional moments replace second moments.
+\end{abstract}
+
+\maketitle
+\markboth{LEVEL SETS OF THE PLANAR DGFF}{LEVEL SETS OF THE PLANAR DGFF}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The problem}
+Let $D=(0,1)^2$ and, for an integer $N\ge2$, let $\Lambda_N=D\cap N^{-1}\Z^2$. Let $G_N(x,y)$ be the Green function of simple random walk on $N^{-1}\Z^2$ killed on leaving $\Lambda_N$, that is, the expected number of visits to $y$ of the walk started at $x$. We write $h_N$ for the discrete Gaussian free field (DGFF), the centred Gaussian field on $\Lambda_N$ whose covariance is $G_N$. Put
+\[
+g=\frac2\pi,\qquad v=v_N=g\log N,\qquad\alpha=\frac2{\sqrt g}.
+\]
+The maximum of $h_N$ is close to $\alpha v_N$. We count the points above a fixed fraction of it. For $\gamma>0$ let
+\[
+K_N(\gamma)=\frac{N^2}{\sqrt{\log N}}\,e^{-\gamma^2v/2},\qquad
+Y_N(\gamma)=K_N(\gamma)^{-1}\,\#\{x\in\Lambda_N:\ h_N(x)\ge\gamma v\}.
+\]
+We write $\gamma=\alpha\lambda$. Then the level is $\gamma v=2\sqrt g\,\lambda\log N$, and $K_N$ is the normalization of Biskup and Louidor~\cite[(2.4)]{BL19}. The subcritical range $0<\lambda<1$ is $0<\gamma<\alpha$, or $g\gamma^2<4$.
+
+Biskup and Louidor proved that for every $0<\lambda<1$, on a large class of domains, the normalized size of the level set converges in law to $(\alpha\lambda)^{-1}Z^D_\lambda(D)$, where $Z^D_\lambda$ is a multiple of a Liouville quantum gravity (LQG) measure~\cite[Corollary~2.2 and Theorem~2.5]{BL19}, \cite[Corollary~2.9]{Bis20}. Daviaud had found the exponent $2(1-\lambda^2)$ of the size before~\cite[Theorem~1.3]{Dav06}. Biskup asks for the rate of convergence and for the law of the fluctuations~\cite[Problem~16.2]{Bis20}, and so do Biskup and Louidor~\cite[Problem~2.7]{BL19}.
+
+In~\cite{Shm26} these questions were answered on the square for $\lambda<1/\sqrt2$, with an expansion in powers of $1/\log N$ and errors bounded in $L^2$. The case $1/\sqrt2\le\lambda<1$ is the first open problem there. Second moments cannot reach it, because the limit itself has infinite second moment. We prove that the expansion holds in the whole range $0<\lambda<1$. We also determine the moments in which it holds, and the upper tail of the count.
+
+\subsection{Results}
+All fields $h_N$, $N\ge2$, are defined on one probability space as in~\cite[Definition~1.1]{Shm26}. Let $\xi$ be the continuum Gaussian free field on $D$, regarded as an isonormal process on $H=H_0^1(D)$ with inner product $\langle f,k\rangle_\nabla=\frac14\int_D\nabla f\cdot\nabla k$. Let $S_N\subset H$ be the space of continuous functions that vanish on $\partial D$ and are affine on every triangle of the mesh obtained from the squares of side $1/N$ by drawing the south-west to north-east diagonals. Then $h_N=\sum_i\xi(e_i)e_i$ for an orthonormal basis $(e_i)$ of $S_N$. Its values on $\Lambda_N$ form a DGFF~\cite[Lemma~2.1]{Shm26}. This realization is due to Sheffield~\cite[Section~4.3]{She07}.
+
+For $z\in\C$ put
+\begin{equation}\label{eq:mass}
+M_N(z)=N^{-2}\sum_{x\in\Lambda_N}\exp\Big\{zh_N(x)-\frac{z^2v_N}2\Big\},\qquad F_N(z)=\frac{M_N(z)}{\sqrt{2\pi g}\,z}.
+\end{equation}
+Let $r_D(x)$ be the conformal radius of $D$ from $x$, let $\gamma_{\mathrm E}$ be Euler's constant, and put
+\[
+b(x)=c_0+g\log r_D(x),\qquad c_0=\frac{2\gamma_{\mathrm E}+\log8}\pi .
+\]
+For compact $J\subset\R$ and $\rho>0$ let $U_\rho(J)=\{z\in\C:\dist(z,J)<\rho\}$. We write $\|\cdot\|_p$ for the norm of $L^p(\Pb)$.
+
+\begin{theorem}[The limiting analytic mass]\label{thm:limit}
+Let $J\subset(0,\alpha)$ be a compact interval. There are $\rho>0$, $\eta>0$, $q>1$ and a random function $F$, holomorphic on $U=U_\rho(J)$ and measurable with respect to $\xi$, such that for every $k\ge0$ there is $C_k<\infty$ with
+\[
+\E\sup_{z\in U}\big|F_N^{(k)}(z)-F^{(k)}(z)\big|^q\le C_kN^{-q\eta}\qquad(N\ge2).
+\]
+Moreover:
+\begin{enumerate}
+\item[(a)] $\E F(z)=\dfrac1{\sqrt{2\pi g}\,z}\displaystyle\int_De^{z^2b(x)/2}\,dx$ for $z\in U$;
+\item[(b)] for $\gamma=\alpha\lambda\in J$, $F(\gamma)\ge0$ and $F(\gamma)$ has the law of $(\alpha\lambda)^{-1}Z^D_\lambda(D)$.
+\end{enumerate}
+\end{theorem}
+
+For two intervals the functions $F$ agree almost surely near the common part, since both are limits of $F_N$. So there is one random analytic function $F$ on a neighbourhood of $(0,\alpha)$.
+
+\begin{theorem}[Expansion in $1/\log N$]\label{thm:main}
+Let $J\subset(0,\alpha)$ be a compact interval, and let $q>1$ and $F$ be as in Theorem~\ref{thm:limit}. For every $k\ge0$ there is $C_k<\infty$ such that for all $N\ge2$ and $\gamma\in J$,
+\begin{equation}\label{eq:main}
+\Big\|Y_N(\gamma)-\sum_{j=0}^k\frac{(-1)^j}{2^jj!\,v_N^j}F^{(2j)}(\gamma)\Big\|_q\le C_kv_N^{-k-1}.
+\end{equation}
+\end{theorem}
+
+The next theorem identifies $F$ pathwise. Let $(f_k)$ be an orthonormal basis of $H$ whose first $n_j=\dim S_{2^j}$ elements span $S_{2^j}$, for every $j\ge1$. It exists because $S_2\subset S_4\subset\cdots$ and the union is dense in $H$; see the proof of~\cite[Proposition~1.8]{Shm26}. For $0<\beta<\alpha$ let $\mu^{D,\beta}_n$ and $\mu^{D,\beta}_\infty$ be the measures of~\cite[(2.16)--(2.17)]{BL19} built from this basis and $\xi$. Thus
+\begin{equation}\label{eq:mun}
+\mu^{D,\beta}_{n_j}(dx)=\exp\Big\{\beta h_{2^j}(x)-\frac{\beta^2}2\Var h_{2^j}(x)\Big\}dx,\qquad\mu^{D,\beta}_n(A)\to\mu^{D,\beta}_\infty(A)\ \text{a.s.}
+\end{equation}
+for every Borel set $A\subset D$. The limit $\mu^{D,\beta}_\infty$ is the Gaussian multiplicative chaos of $\xi$ with parameter $\beta$, and by Shamov's theorem it does not depend on the approximation~\cite[Corollary~5]{Sha16}. This theorem applies because $\E\mu^{D,\beta}_\infty(A)=|A|$, which we recall in Section~\ref{sec:moments}, so that the convergence in~\eqref{eq:mun} also holds in $L^1$.
+
+\begin{theorem}[Pathwise identification]\label{thm:path}
+For every $\gamma=\alpha\lambda\in(0,\alpha)$, almost surely,
+\[
+F(\gamma)=\frac1{\sqrt{2\pi g}\,\gamma}\int_De^{\gamma^2b(x)/2}\,\mu^{D,\gamma}_\infty(dx)
+=\frac{e^{2c_0\lambda^2/g}}{\sqrt{2\pi g}\,\alpha\lambda}\int_Dr_D(x)^{2\lambda^2}\mu^{D,\gamma}_\infty(dx).
+\]
+\end{theorem}
+
+By Theorems~\ref{thm:main} and~\ref{thm:path}, $Y_N(\gamma)$ converges in $L^1$, for all $0<\gamma<\alpha$ together, to the LQG masses of one continuum field. For total sizes on the square this answers~\cite[Problem~16.1]{Bis20} and~\cite[Problem~2.6]{BL19}, which ask for a joint limit over all levels. Those problems ask for the level sets themselves or for their point measures, which we do not treat.
+
+The exponent $q$ of Theorem~\ref{thm:main} is close to $1$. Comparison with a continuum field on a larger square gives the full range of exponents.
+
+\begin{theorem}[All finite moments]\label{thm:allp}
+Let $J\subset(0,\alpha)$ be a compact interval, let $\alpha\lambda_J=\max J$, and let $1\le p<1/\lambda_J^2$. Then for every $j\ge0$
+\[
+\sup_{\gamma\in J}\|F^{(j)}(\gamma)\|_p<\infty,
+\]
+and \eqref{eq:main} holds with $q$ replaced by $p$, uniformly in $\gamma\in J$.
+\end{theorem}
+
+The bound on $p$ cannot be improved, since $\E F(\alpha\lambda)^{1/\lambda^2}=\infty$ by Theorem~\ref{thm:tail}. For $\lambda<1/\sqrt2$ the exponent $p=2$ is allowed.
+
+\begin{corollary}[Exact levels]\label{cor:exact}
+Let $0<\lambda<1$ and $\gamma=\alpha\lambda$, so that $Y_N(\gamma)$ counts the points with $h_N\ge2\sqrt g\,\lambda\log N$. Let $W_p$ be the Wasserstein-$p$ distance between the law of $Y_N(\gamma)$ and the law of $(\alpha\lambda)^{-1}Z^D_\lambda(D)$.
+\begin{enumerate}
+\item[(i)] For $1\le p<1/\lambda^2$, $v_N(Y_N(\gamma)-F(\gamma))\to-\frac12F''(\gamma)$ in $L^p$.
+\item[(ii)] $\E Y_N(\gamma)=\E F(\gamma)-\E F''(\gamma)/(2v_N)+O(v_N^{-2})$, with
+\[
+\E F''(\gamma)=\frac1{\sqrt{2\pi g}\,\gamma}\int_De^{\gamma^2b(x)/2}\Big(\gamma^2b(x)^2-b(x)+\frac2{\gamma^2}\Big)dx\in(0,\infty).
+\]
+\item[(iii)] For $1\le p<1/\lambda^2$,
+\[
+\tfrac12\E F''(\gamma)\le\liminf_{N\to\infty}v_NW_1\le\limsup_{N\to\infty}v_NW_p\le\tfrac12\|F''(\gamma)\|_p .
+\]
+So $W_p$ is of exact order $1/\log N$. For $p\ge1/\lambda^2$, $W_p=\infty$ for every $N$.
+\item[(iv)] $F''(\gamma)$ is not almost surely constant.
+\end{enumerate}
+\end{corollary}
+
+\begin{theorem}[Upper tail]\label{thm:tail}
+Let $0<\lambda<1$, $\gamma=\alpha\lambda$ and $\kappa=1/\lambda^2$. Let $\overline C_{2\lambda,2}>0$ be the constant of~\cite[Theorem~1.1]{Won20} for chaos parameter $2\lambda$ in dimension $2$, and put
+\[
+C_D(\gamma)=\Big(1-\frac1\kappa\Big)\overline C_{2\lambda,2}\Big(\frac{e^{\gamma^2c_0/2}}{\sqrt{2\pi g}\,\gamma}\Big)^{\kappa}\int_Dr_D(x)^{2\kappa}\,dx\in(0,\infty).
+\]
+\begin{enumerate}
+\item[(a)] $\Pb(F(\gamma)>t)\sim C_D(\gamma)\,t^{-\kappa}$ as $t\to\infty$.
+\item[(b)] If $t_N\to\infty$ and $t_N\le(\log N)^\ell$ for some fixed $\ell>0$, then $\Pb(Y_N(\gamma)>t_N)\sim C_D(\gamma)\,t_N^{-\kappa}$ as $N\to\infty$.
+\end{enumerate}
+\end{theorem}
+
+An explicit formula for $\overline C_{\beta,2}$ is in~\cite[Corollary~1.3]{Won20}.
+
+\subsection{Why second moments stop, and what replaces them}\label{subsec:idea}
+As in~\cite{Shm26}, the count is written by smoothing and Laplace inversion as an average of $F_N(\gamma+it)$ over $t$ with a Gaussian weight of variance $1/v_N$. Two estimates are needed. Near $t=0$, $M_N$ must converge at a polynomial rate, together with its derivatives. For $|t|\ge t_0$, the variable
+\begin{equation}\label{eq:U}
+U_N(\gamma,t)=e^{-v_Nt^2/2}M_N(\gamma+it)=N^{-2}\sum_{x\in\Lambda_N}e^{\gamma h_N(x)-\gamma^2v_N/2}\,e^{it(h_N(x)-\gamma v_N)}
+\end{equation}
+must be polynomially small. In~\cite{Shm26} both were second moment computations. For $g\gamma^2>2$ the pairs of nearby points make $\E M_N(\gamma)^2$ grow like $N^{g\gamma^2-2}$, and both computations fail.
+
+The fluctuation of $U_N$ comes from many small regions that are nearly independent. We divide $D$ into about $N^{2(1-a)}$ boxes of side about $N^{a-1}$ by lines of the mesh. Given the field on these lines, the contributions of the boxes are independent. Let $\cB_N$ be the $\sigma$-field generated by the field on the lines. The inequality of von Bahr and Esseen~\cite{vBE65} for sums of independent centred variables in $L^p$, $1<p<2$, gives
+\begin{equation}\label{eq:idea}
+\big\|U_N(\gamma,t)-\E[U_N(\gamma,t)\,|\,\cB_N]\big\|_p\le CN^{-\sigma},\qquad\sigma=\frac{p-1}p\Big(2(1-a)-\frac{gp\gamma^2}2\Big),
+\end{equation}
+uniformly in $t\in\R$. For every $g\gamma^2<4$ the exponent $\sigma$ is positive if $p$ is close to $1$ and $a$ is small. For $p=2$ and small $a$ the condition $\sigma>0$ is $g\gamma^2<2$ again. The phase in~\eqref{eq:U} has modulus one, so only moments of the real weights enter. What is left is the conditional mean, a sum of explicit functions of the field on the lines. It can be estimated in $L^1$ term by term.
+
+\subsection{Relation to earlier work}
+The case $\lambda<1/\sqrt2$ of Theorems~\ref{thm:limit}, \ref{thm:main} and~\ref{thm:path} and of Corollary~\ref{cor:exact}, with $p\le2$, is in~\cite{Shm26}. We use the coupling, the Green function estimates and the inversion formula from there and quote them by number. The new parts are the range $1/\sqrt2\le\lambda<1$, the exponents $p>2$ for smaller $\lambda$, and Theorem~\ref{thm:tail}. For $\lambda\ge1/\sqrt2$, Biskup and Louidor also replace the second moment by a truncated one~\cite[Section~4]{BL19}; their limit theorem has no rate.
+
+For fields of log-correlated type, Junnila, Lambert and Webb prove in the whole subcritical phase that the volume of thick points and the exponential measure have the same limit~\cite{JLW24}. This is a statement of first order. Biggins proved that the martingales of the branching random walk converge uniformly in a complex parameter~\cite{Big92}. Astala, Jones, Kupiainen and Saksman noted the analytic dependence on the parameter for a class of Gaussian chaos on the line~\cite{AJKS11}. Junnila, Saksman and Webb proved it for general log-correlated fields in the whole subcritical range~\cite[Theorem~6.1]{JSW19}, with moments of order $p\in(1,2)$ as here. Jego proves that all derivatives in $\gamma$ of regularized chaos converge in $L^1$ for all subcritical $\gamma$~\cite{Jeg26}. The random variables $F^{(j)}(\gamma)$ are weighted total masses of this kind. Here the approximation is the lattice field itself, and we need a polynomial rate.
+
+For branching models, expansions of this type are known. Hou, Ren and Song obtain almost sure expansions of all orders for the additive measures of branching Brownian motion on half-lines and bounded intervals, for all subcritical parameters~\cite{HRS23}. The coefficients are limits of martingales. Related expansions for branching random walks are due to Gr\"ubel and Kabluchko~\cite{GK17}, Kabluchko, Marynych and Sulzbach~\cite{KMS17}, and Gao and Liu~\cite{GL18}. In those models the subtrees after a fixed time are independent. For the DGFF the independence is conditional, and the conditional means on two lattices have to be compared.
+
+Theorem~\ref{thm:tail}(a) follows from Wong's theorem on the tail of multiplicative chaos~\cite{Won20} on interior sets, and a comparison near the boundary. A\"{\i}d\'ekon, Hu and Shi found the exponent of the probability that the count is larger than its typical size by a power of $N$~\cite[Theorem~4.1]{AHS19}. Their exponent for thresholds $N^{\epsilon}$, divided by $\epsilon$, tends to $1/\lambda^2$ as $\epsilon\to0$, which agrees with $\kappa$. For branching Brownian motion Chen and Ma~\cite{CM24} proved asymptotics with the constant for the probability of a count that is larger by a power. Theorem~\ref{thm:tail} treats thresholds that grow like powers of $\log N$. The probability that the count or the limiting mass is very small is studied in~\cite{ShmLow}, by different methods.
+
+Table~\ref{tab:sections} shows where each statement is proved. Section~\ref{sec:quoted} collects the quoted facts, so that the rest can be read without~\cite{Shm26}. A list of notation is at the end.
+
+\begin{table}[ht]
+\begin{tabular}{lll}
+Section & Content & Used for\\
+\hline
+\ref{sec:quoted} & facts quoted from~\cite{Shm26} & all sections\\
+\ref{sec:centering} & conditional centring; large $|t|$ & Theorem~\ref{thm:main}\\
+\ref{sec:twomeshes} & comparison of two meshes; small $|t|$ & Theorem~\ref{thm:limit}\\
+\ref{sec:expansion} & limit along all $N$; inversion & Theorems~\ref{thm:limit}, \ref{thm:main}\\
+\ref{sec:path} & conditional expectation of the limit & Theorem~\ref{thm:path}\\
+\ref{sec:moments} & comparison with a larger square & Theorem~\ref{thm:allp}, Corollary~\ref{cor:exact}\\
+\ref{sec:tail} & strips at the boundary; upper tail & Theorem~\ref{thm:tail}
+\end{tabular}
+\smallskip
+\caption{Contents of the sections.}\label{tab:sections}
+\end{table}
+
+\section{Facts quoted from the earlier paper}\label{sec:quoted}
+
+Constants $C,c>0$ may change from line to line. They depend on $J$ and on the parameters fixed below, but not on $N$, on points of $D$ or on $t$. A dependence on $k$ is written $C_k$. We write $d(x)=\dist(x,\partial D)$.
+
+\subsection{Coupling}
+For $x\in\Lambda_N$ let $k^N_x\in S_N$ be the function with nodal values $G_N(x,\cdot)$. Then $h_N(x)=\xi(k_x^N)$ and $\langle f,k^N_x\rangle_\nabla=f(x)$ for $f\in S_N$~\cite[Lemma~2.1]{Shm26}. If $m=kN$ with an integer $k\ge1$, then $S_N\subset S_m$, the field $h_m-h_N$ is independent of $h_N$, and
+\begin{equation}\label{eq:nested}
+\Cov(h_N(x),h_m(y))=k_x^N(y)\qquad(x\in\Lambda_N,\ y\in\Lambda_m)
+\end{equation}
+\cite[Lemma~2.2]{Shm26}. On each mesh triangle, $k_x^N$ is the affine interpolation of $G_N(x,\cdot)$, with $G_N(x,w)=0$ for nodes $w\in\partial D$. For $f\in C_c^\infty(D)$ let $\Pi_Nf$ be the $\langle\cdot,\cdot\rangle_\nabla$-orthogonal projection of $f$ onto $S_N$. Then $\max_{\Lambda_N}|\Pi_Nf-f|\le C_f/N$~\cite[Lemma~2.3]{Shm26}.
+
+\subsection{Green functions}
+By~\cite[Lemma~3.1]{Shm26}, for $x,y\in\Lambda_N$,
+\begin{equation}\label{eq:Gupper}
+0\le G_N(x,y)\le g\log\frac N{1+N|x-y|}+C .
+\end{equation}
+In particular $d_N(x):=G_N(x,x)-v_N\le C$. Let $\mathfrak a$ be the potential kernel of simple random walk on $\Z^2$. Then $\mathfrak a(0)=0$ and $\mathfrak a(w)=g\log|w|+c_0+O(|w|^{-2})$ for $w\ne0$. If $V\subset n^{-1}\Z^2$ is finite, and $G^V$ is the Green function of the walk $S$ on $n^{-1}\Z^2$ killed at the exit time $\tau$ from $V$, then
+\begin{equation}\label{eq:pot}
+G^V(x,y)=\E^x[\mathfrak a(n(S_\tau-y))]-\mathfrak a(n(x-y))
+\end{equation}
+\cite[Lemma~1.19]{Bis20}.
+
+For $x\in D$ let $q_x$ be the harmonic function on $D$, continuous on $\overline D$, with boundary values $g\log|\cdot-x|$, and let
+\[
+K(x,w)=q_x(w)-g\log|w-x|,\qquad w\ne x .
+\]
+This is the Dirichlet Green function of $D$. It is symmetric, nonnegative, and zero for $w\in\partial D$, and $b(x)=c_0+q_x(x)$. We have $q_x\le g\log\sqrt2$, so $b\le C$. By~\cite[Lemma~3.2]{Shm26}, if $x,x',w,w'\in D$ have distance at least $\varepsilon\in(0,\frac12]$ from $\partial D$, $|x-w|\ge s$ and $|x-x'|+|w-w'|\le s/2$, then
+\begin{equation}\label{eq:increments}
+\begin{gathered}
+|b(x)-b(x')|\le C|x-x'|\,\varepsilon^{-1}|\log\varepsilon|,\\
+|K(x,w)-K(x',w')|\le C(|x-x'|+|w-w'|)(\varepsilon^{-1}|\log\varepsilon|+s^{-1}).
+\end{gathered}
+\end{equation}
+Put $E_N(\varepsilon)=(N\varepsilon)^{-2}+N^{-2}\varepsilon^{-4}(1+|\log\varepsilon|)$. By~\cite[Lemma~3.3]{Shm26}, if $Nd(x),Nd(y)\ge1$, then
+\begin{equation}\label{eq:Gasym}
+\begin{gathered}
+|G_N(x,x)-v_N-b(x)|\le CE_N(d(x)),\\
+|G_N(x,y)-K(x,y)|\le C\big(E_N(d(y))+(N|x-y|)^{-2}\big)\quad(x\ne y).
+\end{gathered}
+\end{equation}
+
+\subsection{Inversion and integral form}
+For $0<h\le1$ let
+\[
+\varphi_h(s)=\min\Big\{1,\max\Big\{0,\frac{s+h}{2h}\Big\}\Big\},\qquad m_\pm(z)=e^{\pm hz}\,\frac{\sinh(hz)}{hz} .
+\]
+By~\cite[Lemma~5.1]{Shm26}, for every $\gamma>0$ and with $z=\gamma+it$,
+\begin{equation}\label{eq:inv}
+L_N^\pm:=K_N(\gamma)^{-1}\sum_{x\in\Lambda_N}\varphi_h(h_N(x)-\gamma v\pm h)=\sqrt{\frac v{2\pi}}\int_\R e^{-vt^2/2}m_\pm(z)F_N(z)\,dt,
+\end{equation}
+and $L_N^-\le Y_N(\gamma)\le L_N^+$.
+
+For $x\in D$ let $x_N$ be the lower-left corner of the square of side $1/N$ that contains $x$, so that $|x-x_N|<\sqrt2/N$. Then
+\begin{equation}\label{eq:integral}
+M_N(z)=\int_D\mathbf 1\{x_N\in\Lambda_N\}\exp\Big\{zh_N(x_N)-\frac{z^2v_N}2\Big\}dx .
+\end{equation}
+
+\section{Centring on mesoscopic lines}\label{sec:centering}
+
+\subsection{Choice of parameters}\label{subsec:param}
+Fix the compact interval $J\subset(0,\alpha)$. Cauchy's formula will need a complex neighbourhood of the end points of $J$, so we work on a larger interval. Fix a compact interval $J'\subset(0,\alpha)$ that contains $J$ in its interior, and put $\gamma_-=\min J'$ and $\Gamma=\max J'$. Since $g\Gamma^2<4$, we can choose first $p\in(1,2)$ with $gp\Gamma^2<4$ and then $a\in(0,\frac12)$ with $2(1-a)>gp\Gamma^2/2$. Put
+\[
+\sigma=\frac{p-1}p\Big(2(1-a)-\frac{gp\Gamma^2}2\Big)>0,\qquad r=N^{a-1}.
+\]
+All these parameters are attached to $J'$ and are fixed in Sections~\ref{sec:centering} to~\ref{sec:expansion}.
+
+Divide $\{0,1,\dots,N\}$ into $\lceil N^{1-a}\rceil$ consecutive groups of steps whose lengths differ by at most one. The end points of the groups, divided by $N$, define vertical and horizontal lines, and these cut $D$ into open rectangles, which we call boxes. Their sides have lengths in $[r/4,2r]$. Let $\cL_N$ be the union of these lines, including $\partial D$. For $m=kN$ we use the same lines on the finer mesh of side $1/m$; they consist of edges of that mesh.
+
+Let $S_m^0$ be the space of all $f\in S_m$ that vanish on $\cL_N$. Let $h_m^{\loc}$ be the part of $h_m$ in $S_m^0$, that is, $h_m^{\loc}=\sum_i\xi(e_i^0)e_i^0$ for an orthonormal basis of $S_m^0$, and put $B_m=h_m-h_m^{\loc}$. The two parts are independent. Functions in $S_m^0$ supported in different boxes are orthogonal, so the restrictions of $h_m^{\loc}$ to the boxes are independent. In a box $Q$ the field $h_m^{\loc}$ is the DGFF with Green function $G_m^Q$ of the walk on $m^{-1}\Z^2$ killed on $\partial Q$, by the computation of~\cite[Lemma~2.1]{Shm26} in $Q$. Since $B_m$ is orthogonal to $S_m^0$, it is discrete harmonic at the nodes inside $Q$, and it equals $h_m$ on $\cL_N$. Hence
+\begin{equation}\label{eq:Bm}
+B_m(w)=\E^w_m[h_m(S_{\tau_Q})]\qquad(w\in Q\cap m^{-1}\Z^2),
+\end{equation}
+where $\E_m^w$ refers to the walk $S$ on $m^{-1}\Z^2$ from $w$, independent of $\xi$, and $\tau_Q$ is its hitting time of $\partial Q$. This is the domain Markov property~\cite[Lemma~3.1]{Bis20} in the coupling. Let $\cB_m$ be the $\sigma$-field generated by $h_m$ on $\cL_N$, which is also generated by $B_m$. It depends on $N$ through the lines. Put $s_m(x)=\Var B_m(x)$ and $V_m^{\loc}(x)=\Var h_m^{\loc}(x)$, so that
+\begin{equation}\label{eq:var}
+s_m(x)+V_m^{\loc}(x)=G_m(x,x)=v_m+d_m(x).
+\end{equation}
+
+\subsection{Centring}
+For $m=kN$, $\gamma\in J'$ and $t\in\R$ let $U_m(\gamma,t)=e^{-v_mt^2/2}M_m(\gamma+it)$, as in~\eqref{eq:U}.
+
+\begin{lemma}\label{lem:center}
+For every $k\ge1$ there is $C_k$ such that for all $N\ge2$, $\gamma\in J'$ and $t\in\R$, with $m=kN$,
+\[
+\big\|U_m(\gamma,t)-\E[U_m(\gamma,t)\,|\,\cB_m]\big\|_p\le C_kN^{-\sigma}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $W_x=\exp\{\gamma h_m(x)-\gamma^2v_m/2\}$. By~\eqref{eq:var} and $d_m\le C$,
+\begin{equation}\label{eq:Wp}
+\E W_x^p=\exp\Big\{\frac{p^2\gamma^2}2(v_m+d_m(x))-\frac{p\gamma^2}2v_m\Big\}\le Cm^{gp(p-1)\gamma^2/2}.
+\end{equation}
+For a box $Q$ let $X_Q=m^{-2}\sum_{x\in Q\cap\Lambda_m}W_xe^{it(h_m(x)-\gamma v_m)}$. Nodes on $\cL_N$ contribute a $\cB_m$-measurable term to $U_m$, which cancels. So the difference in the lemma is $\sum_Q(X_Q-\E[X_Q|\cB_m])$. Given $\cB_m$ the summands are independent and centred. We apply the inequality $\E|\sum X_i|^p\le2\sum\E|X_i|^p$ of~\cite[Theorem~2]{vBE65} conditionally, to the real and the imaginary parts. This gives
+\[
+\E\Big|\sum_Q(X_Q-\E[X_Q|\cB_m])\Big|^p\le C\sum_Q\E|X_Q|^p .
+\]
+A box has at most $C(mr)^2$ nodes and $|X_Q|\le m^{-2}\sum_{x\in Q}W_x$. By Jensen's inequality and~\eqref{eq:Wp},
+\[
+\sum_Q\E|X_Q|^p\le Cm^{-2p}(mr)^{2(p-1)}\sum_{x\in\Lambda_m}\E W_x^p\le Cr^{2(p-1)}m^{gp(p-1)\gamma^2/2}\le C_kN^{-(p-1)(2(1-a)-gp\Gamma^2/2)} .
+\]
+The last exponent is $-p\sigma$.
+\end{proof}
+
+\subsection{Large frequencies}
+
+\begin{lemma}\label{lem:high}
+For every $t_0>0$ there are $q_1\in(1,p)$, $\eta_1>0$ and $C$ such that for $1\le q\le q_1$, $N\ge2$, $\gamma\in J'$ and $|t|\ge t_0$,
+\[
+\big\|e^{-v_Nt^2/2}M_N(\gamma+it)\big\|_q\le CN^{-\eta_1}.
+\]
+\end{lemma}
+
+\begin{proof}
+Take $k=1$ above. By independence of $B_N$ and $h_N^{\loc}$, and then by~\eqref{eq:var},
+\begin{align*}
+\E\Big|\E\big[W_xe^{it(h_N(x)-\gamma v_N)}\big|\cB_N\big]\Big|
+&=\E e^{\gamma B_N(x)}\cdot\exp\Big\{\frac{(\gamma^2-t^2)V_N^{\loc}(x)}2-\frac{\gamma^2v_N}2\Big\}\\
+&=\exp\Big\{\frac{\gamma^2d_N(x)}2-\frac{t^2V_N^{\loc}(x)}2\Big\}\le Ce^{-t_0^2V_N^{\loc}(x)/2}.
+\end{align*}
+There are at most $CN^{1-a}$ lines, so a fraction at most $CN^{-a/8}$ of the nodes lies within $N^{7a/8-1}$ of $\cL_N$. For every other node $x$, in a box $Q$, all points of $\partial Q$ are at lattice distance at least $N^{7a/8}$ from $x$. By~\eqref{eq:pot}, $V_N^{\loc}(x)=G^Q_N(x,x)\ge\frac{7a}8v_N-C$. Summing over $x$,
+\[
+\|\E[U_N(\gamma,t)|\cB_N]\|_1\le C\big(N^{-a/8}+N^{-7agt_0^2/16}\big).
+\]
+With Lemma~\ref{lem:center} we get $\|U_N(\gamma,t)\|_1\le CN^{-\eta'}$, where $\eta'=\min\{\sigma,a/8,7agt_0^2/16\}$. On the other hand $\|U_N(\gamma,t)\|_p\le\max_x\|W_x\|_p\le CN^{g(p-1)\Gamma^2/2}$ by~\eqref{eq:Wp}. For $1/q_1=\theta+(1-\theta)/p$ with $\theta\in(0,1)$, H\"older's inequality gives
+\[
+\|U_N(\gamma,t)\|_{q_1}\le\|U_N(\gamma,t)\|_1^\theta\,\|U_N(\gamma,t)\|_p^{1-\theta}\le CN^{-\theta\eta'+(1-\theta)g(p-1)\Gamma^2/2}.
+\]
+The exponent is negative if $\theta$ is close to $1$. Finally, $L^q$ norms increase with $q$.
+\end{proof}
+
+\section{Comparison of two meshes}\label{sec:twomeshes}
+
+The aim of this section is the following estimate. It replaces the second moment comparison~\cite[Proposition~4.2]{Shm26}.
+
+\begin{proposition}\label{prop:cross}
+There are $t_1\in(0,\gamma_-/2]$, $q_2\in(1,p)$, $\eta_2>0$ and, for each integer $k\ge1$, a constant $C_k$ such that for $1\le q\le q_2$, $N\ge2$, $\gamma\in J'$ and $|t|\le t_1$,
+\[
+\|M_N(z)-M_{kN}(z)\|_q\le C_kN^{-\eta_2},\qquad z=\gamma+it.
+\]
+\end{proposition}
+
+By Lemma~\ref{lem:center} it is enough to compare the two conditional means. They are averages of variance-compensated exponentials of $B_N$ and $B_{kN}$. So we first show that the two harmonic interpolations are close in $L^2$.
+
+\subsection{Harmonic interpolation on two meshes}
+Put
+\[
+\delta=N^{-a/8}r=N^{7a/8-1},\qquad\varepsilon=\tfrac12N^{-1/100}.
+\]
+Call $x\in D$ \emph{good} if $d(x)\ge2\varepsilon$ and $\dist(x,\cL_N)\ge2\delta$. The set of points that are not good has area at most
+\begin{equation}\label{eq:badarea}
+C(N^{-1/100}+N^{1-a}\delta)=C(N^{-1/100}+N^{-a/8}).
+\end{equation}
+
+\begin{lemma}\label{lem:cov}
+There are $N_0$ and $C$ such that for $N\ge N_0$, every integer $k\ge1$, $m=kN$ and every good $x$, with $u=x_N$ and $w=x_m$,
+\[
+|d_N(u)-d_m(w)|\le CN^{-1/2},\qquad\E|B_N(u)-B_m(w)|^2\le CN^{-a/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Both $u$ and $w$ are within $\sqrt2/N$ of $x$, and $N\delta=N^{7a/8}\to\infty$. So for large $N$ the points $u$, $w$ and the segment between them lie in the box $Q$ that contains $x$, at distance at least $\delta$ from $\partial Q$. Since $r\le N^{-1/2}$, all of $\overline Q$ has distance at least $\varepsilon$ from $\partial D$.
+
+\emph{The variances of the full field.} By~\eqref{eq:Gasym}, $d_N(u)=b(u)+O(E_N(\varepsilon))$ and $d_m(w)=b(w)+O(E_N(\varepsilon))$, and $E_N(\varepsilon)\le CN^{-19/10}$. By~\eqref{eq:increments}, $|b(u)-b(w)|\le CN^{-1}\varepsilon^{-1}|\log\varepsilon|\le CN^{-9/10}$. This gives the first estimate.
+
+\emph{Three covariances.} Since $B_N(u)$ is uncorrelated with $h_N^{\loc}(u)$, \eqref{eq:Bm} gives
+\[
+s_N(u)=\Cov(B_N(u),h_N(u))=\E^u_N[G_N(S_{\tau_Q},u)],\qquad s_m(w)=\E^w_m[G_m(S_{\tau_Q},w)].
+\]
+For the mixed term, $h_N^{\loc}(u)$ is $\xi$ of an element of $S_N^0$, and $S^0_N\subset S^0_m$. So it is uncorrelated with $B_m(w)$, and by~\eqref{eq:Bm} and~\eqref{eq:nested}
+\[
+\Cov(B_N(u),B_m(w))=\Cov(h_N(u),B_m(w))=\E^w_m\big[k_u^N(S_{\tau_Q})\big].
+\]
+
+\emph{Boundary values.} On $\partial Q$ the three kernels are close to $K$. For nodes $y\in\partial Q$ of the respective meshes, \eqref{eq:Gasym} gives
+\[
+G_N(y,u)=K(u,y)+O(E_N(\varepsilon)+(N\delta)^{-2}),\qquad G_m(y,w)=K(w,y)+O(E_N(\varepsilon)+(N\delta)^{-2}).
+\]
+A node $y\in\partial Q$ of the fine mesh lies on an edge of the coarse mesh contained in $\partial Q$. So $k_u^N(y)$ is a convex combination of the values $G_N(u,y_i)$ at the end points $y_1,y_2$ of this edge, and $|y-y_i|\le1/N$. By~\eqref{eq:increments}, $K(u,y_i)=K(u,y)+O((N\delta)^{-1})$, because $\varepsilon^{-1}|\log\varepsilon|\le\delta^{-1}$ for large $N$. Hence all three kernels differ from $K(u,\cdot)$ or $K(w,\cdot)$ on $\partial Q$ by $O((N\delta)^{-1})$.
+
+\emph{The harmonic kernel of the box.} For $y\in Q$ let $H_Q(y,\cdot)$ be the harmonic function in $Q$, continuous on $\overline Q$, that equals $K(y,\cdot)$ on $\partial Q$. If $K_Q$ is the Dirichlet Green function of $Q$, normalized like $K$, then $H_Q=K-K_Q$, so $H_Q$ is symmetric. We claim that if $\dist(y,\partial Q)\ge\delta$ and $0\le j\le4$, then
+\begin{equation}\label{eq:HQ}
+\sup_{\overline Q}|\partial^jH_Q(y,\cdot)|\le C\delta^{-j}\log N .
+\end{equation}
+For $j=0$ this is the maximum principle, since $0\le K(y,\cdot)\le g\log\sqrt2+g\log(1/\delta)$ on $\partial Q$. Let $j\ge1$ and $y'\in\overline Q$. If $\dist(y',\partial Q)\ge\delta/4$, use the bound for $j=0$ and the interior derivative estimate for harmonic functions in the disc of radius $\delta/4$ about $y'$. Otherwise $|y'-y|\ge3\delta/4$, and we estimate the derivatives of $K(y,\cdot)$ and $K_Q(y,\cdot)$ separately. The function $K(y,\cdot)$ is harmonic and at most $C\log N$ in the disc of radius $\delta/2$ about $y'$, which gives the bound for it. Extend $K_Q(y,\cdot)$ to $\R^2$ by repeated odd reflection in the sides of $Q$. Let $\pi:\R^2\to\overline Q$ be the folding map, which does not increase distances. The extension is harmonic away from the points $\pi^{-1}(y)$, and its modulus at $y''$ is $K_Q(y,\pi(y''))$. If $|y''-y'|\le\delta/16$, then $|\pi(y'')-y|\ge3\delta/4-\delta/16>\delta/2$, so $\pi(y'')\neq y$ and $K_Q(y,\pi(y''))\le K(y,\pi(y''))\le C\log N$. The interior estimate in the disc of radius $\delta/16$ about $y'$ proves~\eqref{eq:HQ}.
+
+\emph{Discretization.} Let $n\in\{N,m\}$, let $f=H_Q(y,\cdot)$ with $\dist(y,\partial Q)\ge\delta$, and let $\varphi(w')=\E^{w'}_n[f(S_{\tau_Q})]$. Then $\varphi=f$ on $\partial Q$, and $\varphi$ is discrete harmonic in $Q$. Since $\Delta f=0$, Taylor's formula to fourth order shows that the average of $f$ over the four neighbours of a node in $Q$ differs from its value there by at most $Cn^{-4}\sup|\partial^4f|$. By optional stopping for $|S_i-w'|^2-i/n^2$, the expected exit time from $Q$ is at most $n^2(\operatorname{diam}Q)^2\le8n^2r^2$. Therefore, by~\eqref{eq:HQ},
+\begin{equation}\label{eq:exit}
+|\varphi-f|\le8n^2r^2\cdot Cn^{-4}\delta^{-4}\log N\le CN^{-2}r^2\delta^{-4}\log N=CN^{-3a/2}\log N .
+\end{equation}
+It matters here that the walk is stopped at the boundary of the small box. The exit time from $D$ is of order $n^2$ instead of $n^2r^2$, and with it the bound would be $N^{2-7a/2}\log N$, which is large.
+
+\emph{Conclusion.} The three steps above and $3a/2>7a/8$ give, up to errors $O(N^{-7a/8})$,
+\[
+s_N(u)=H_Q(u,u),\qquad s_m(w)=H_Q(w,w),\qquad\Cov(B_N(u),B_m(w))=H_Q(u,w).
+\]
+By~\eqref{eq:HQ} with $j=1$ and the symmetry of $H_Q$, the three values of $H_Q$ differ from each other by at most $C|u-w|\delta^{-1}\log N\le CN^{-7a/8}\log N$. Expanding the square,
+\[
+\E|B_N(u)-B_m(w)|^2=s_N(u)+s_m(w)-2\Cov(B_N(u),B_m(w))\le CN^{-7a/8}\log N\le CN^{-a/2}.\qedhere
+\]
+\end{proof}
+
+\subsection{Exponentials of close Gaussian variables}
+
+\begin{lemma}\label{lem:exp}
+Let $X_0,X_1$ be centred and jointly Gaussian with variances at most $V$, where $V\ge1$, and let $z=\gamma+it$ with $|z|\le A$. Then
+\[
+\E\Big|e^{zX_1-z^2\Var X_1/2}-e^{zX_0-z^2\Var X_0/2}\Big|\le C_A\sqrt V\,e^{t^2V/2}\,\|X_1-X_0\|_2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\Delta=X_1-X_0$, $X_\theta=X_0+\theta\Delta$ and $Z_\theta=\exp\{zX_\theta-z^2\Var X_\theta/2\}$ for $0\le\theta\le1$. Then $\Var X_\theta\le V$ and
+\[
+\partial_\theta Z_\theta=\big(z\Delta-z^2\E[X_\theta\Delta]\big)Z_\theta,\qquad|Z_\theta|=e^{t^2\Var X_\theta/2}\,e^{\gamma X_\theta-\gamma^2\Var X_\theta/2}.
+\]
+Under the probability measure with density $e^{\gamma X_\theta-\gamma^2\Var X_\theta/2}$, the variable $\Delta$ is Gaussian with its old variance and with mean $\gamma\E[X_\theta\Delta]$. Since $|\E[X_\theta\Delta]|\le\sqrt V\|\Delta\|_2$, we get $\E|\partial_\theta Z_\theta|\le C_A\sqrt V\,e^{t^2V/2}\|\Delta\|_2$. Integrate over $\theta$.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:cross}}
+For bounded $N$ the claim is trivial. Let $\eta_0=\min\{\sigma,a/8,1/100\}$ and choose $t_1\in(0,\min\{1,\gamma_-/2\}]$ with $gt_1^2\le\eta_0$. Let $z=\gamma+it$ with $\gamma\in J'$ and $|t|\le t_1$. Then $\Re(z^2)\ge3\gamma_-^2/4>0$. For $m\in\{N,kN\}$,
+\begin{equation}\label{eq:tgrowth}
+m^{gt^2/2}\le C_kN^{\eta_0/2}.
+\end{equation}
+
+\emph{Step 1, centring.} Since $M_m(z)=e^{v_mt^2/2}U_m(\gamma,t)$, Lemma~\ref{lem:center} and~\eqref{eq:tgrowth} give
+\[
+\|M_m(z)-\E[M_m(z)|\cB_m]\|_1\le C_kN^{-\sigma+\eta_0/2}\le C_kN^{-\eta_0/2}.
+\]
+
+\emph{Step 2, the conditional mean.} By independence of $B_m$ and $h_m^{\loc}$ and by~\eqref{eq:var}, for $x\in\Lambda_m$,
+\begin{equation}\label{eq:condmean}
+T_m(x):=\E\big[e^{zh_m(x)-z^2v_m/2}\big|\cB_m\big]=e^{z^2d_m(x)/2}\exp\Big\{zB_m(x)-\frac{z^2s_m(x)}2\Big\}.
+\end{equation}
+Since $\Re(z^2)>0$, $d_m\le C$ and $s_m\le G_m(x,x)\le v_m+C$,
+\[
+\E|T_m(x)|=e^{\Re(z^2)d_m(x)/2}e^{t^2s_m(x)/2}\le Cm^{gt^2/2}\le C_kN^{\eta_0/2}.
+\]
+By~\eqref{eq:integral}, $\E[M_m(z)|\cB_m]=\int_DT_m(x_m)\,dx$, where $T_m=0$ at boundary nodes. By~\eqref{eq:badarea}, the points $x$ that are not good contribute at most $C_kN^{\eta_0/2}(N^{-1/100}+N^{-a/8})\le C_kN^{-\eta_0/2}$ in $L^1$, for both meshes.
+
+\emph{Step 3, good points.} Let $x$ be good, $u=x_N$, $w=x_m$ and $m=kN$. By Lemma~\ref{lem:cov} and $\Re(z^2)>0$, $|e^{z^2d_N(u)/2}-e^{z^2d_m(w)/2}|\le CN^{-1/2}$. We apply Lemma~\ref{lem:exp} to $X_0=B_N(u)$ and $X_1=B_m(w)$ with $V=v_m+C$. With Lemma~\ref{lem:cov} this gives
+\[
+\E|T_N(u)-T_m(w)|\le C_kN^{\eta_0/2}\big(N^{-1/2}+\sqrt{\log N}\,N^{-a/4}\big)\le C_kN^{-\eta_0/2},
+\]
+because $\eta_0\le a/8$.
+
+\emph{Step 4, from $L^1$ to $L^q$.} The three steps give $\|M_N(z)-M_{kN}(z)\|_1\le C_kN^{-\eta_0/2}$. By~\eqref{eq:Wp} and~\eqref{eq:tgrowth}, both masses have $L^p$ norm at most $C_kN^{g(p-1)\Gamma^2/2+\eta_0/2}$. The claim follows by H\"older's inequality between $L^1$ and $L^p$, as in the proof of Lemma~\ref{lem:high}, for $q_2$ close to $1$.\qed
+
+\section{The limit and the expansion}\label{sec:expansion}
+
+\subsection{One limit along all integers}
+Let $R=\{\gamma+it:\gamma\in J',\ |t|\le t_1\}$, and let $\|\cdot\|$ be the norm of $L^{q_2}$. We use Proposition~\ref{prop:cross} first with $k=2$. Its constant $C_2$ does not depend on $N$. Hence for each $N$ and $z\in R$ the sequence $M_N(z),M_{2N}(z),M_{4N}(z),\dots$ is Cauchy, with a limit $M^{[N]}(z)$, and
+\begin{equation}\label{eq:chain}
+\|M_N(z)-M^{[N]}(z)\|\le\sum_{j\ge0}C_2(2^jN)^{-\eta_2}\le CN^{-\eta_2}.
+\end{equation}
+The limits do not depend on $N$. Indeed, for fixed $N$, Proposition~\ref{prop:cross} for the meshes $2^j$ and $N2^j$, with $k=N$, gives $\|M_{2^j}(z)-M_{2^jN}(z)\|\le C_N2^{-j\eta_2}\to0$ as $j\to\infty$. So $M^{[N]}(z)=M^{[2]}(z)$ almost surely. Here the constant $C_N$ may be large, but it is only used for fixed $N$, while the rate comes from~\eqref{eq:chain}. Writing $M(z)$ for the common limit, we have
+\begin{equation}\label{eq:rate}
+\|M_N(z)-M(z)\|_{q_2}\le CN^{-\eta_2}\qquad(N\ge2,\ z\in R).
+\end{equation}
+
+\subsection{Proof of Theorem~\ref{thm:limit}, except the law in (b)}
+Choose $\rho_0>0$ so small that for every $\zeta\in J$ the closed disc of radius $\rho_0$ about $\zeta$ lies in $R$. This is where the larger interval $J'$ is needed. Let $\rho=\rho_0/4$ and $U=U_\rho(J)$, and let $t_0=\rho/2$. Let $q_1$ and $\eta_1$ be the numbers of Lemma~\ref{lem:high} for this $t_0$, and put
+\begin{equation}\label{eq:q}
+q=\min\{q_1,q_2\},\qquad\eta=\min\{\eta_1,\eta_2\}.
+\end{equation}
+Cover $\overline U$ by finitely many discs of radius $\rho_0/2$ with centres $\zeta\in J$. If $f$ is holomorphic near $R$, then Cauchy's formula on the circle $|w-\zeta|=\rho_0$ and H\"older's inequality give, for $|z-\zeta|\le\rho_0/2$,
+\[
+|f^{(k)}(z)|^q\le C_k\int_{|w-\zeta|=\rho_0}|f(w)|^q\,|dw| .
+\]
+We take $f=M_N-M_{N'}$ and integrate, using~\eqref{eq:rate}. So $(M_N)$ is a Cauchy sequence in $L^q(\Omega;C^k(\overline U))$ for every $k$. Its limit is a version of $M$ that is holomorphic on $U$, and $\E\sup_U|M_N^{(k)}-M^{(k)}|^q\le C_kN^{-q\eta}$. Put $F(z)=M(z)/(\sqrt{2\pi g}\,z)$. Leibniz's rule gives the estimate of the theorem. On $J$ the functions $M_N$ are nonnegative, so $F\ge0$ there. We also record that
+\begin{equation}\label{eq:supF}
+\sup_N\E\sup_U|F_N^{(k)}|^q+\E\sup_U|F^{(k)}|^q\le C_k .
+\end{equation}
+
+For (a), $\E M_N(z)=\int_D\mathbf 1\{x_N\in\Lambda_N\}e^{z^2d_N(x_N)/2}\,dx$ by the Gaussian formula. By~\eqref{eq:Gasym} and the continuity of $b$, $d_N(x_N)\to b(x)$ for every $x\in D$. The integrand is bounded because $\Re(z^2)>0$ on $U$ and $d_N\le C$. Dominated convergence and $\E M_N(z)\to\E M(z)$ give (a).\qed
+
+\subsection{Proof of Theorem~\ref{thm:main}}
+Fix $k\ge0$. For $v_N<1$, that is $N\le4$, the claim holds with a large constant, since $Y_N(\gamma)\le N^2/K_N(\gamma)$ and by~\eqref{eq:supF}. Let $v=v_N\ge1$ and $h=v^{-k-2}$. We use~\eqref{eq:inv} and estimate $L_N^\pm$. Let $A=\sum_{j=0}^k\frac{(-1)^j}{2^jj!\,v^j}F_N^{(2j)}(\gamma)$.
+
+\emph{Large $|t|$.} For $\gamma\in J$ we have $|m_\pm(\gamma+it)|\le C\min\{1,(h|t|)^{-1}\}$. By Minkowski's integral inequality and Lemma~\ref{lem:high}, the part of the integral in~\eqref{eq:inv} over $|t|\ge t_0$ has $L^q$ norm at most
+\[
+C\sqrt v\,N^{-\eta}\int_{|t|\ge t_0}\frac{\min\{1,(h|t|)^{-1}\}}{|t|}\,dt\le C\sqrt v\,N^{-\eta}(1+\log\tfrac1h)\le C_kv^{-k-1}.
+\]
+
+\emph{Small $|t|$.} For $\gamma\in J$ and $|t|\le t_0$ the point $z=\gamma+it$ lies in $U$. There $|m_\pm(z)-1|\le Ch$, so by~\eqref{eq:supF} replacing $m_\pm$ by $1$ costs $O(v^{-k-2})$ in $L^q$. By Taylor's formula,
+\[
+\Big|F_N(\gamma+it)-\sum_{j=0}^{2k+1}\frac{F_N^{(j)}(\gamma)}{j!}(it)^j\Big|\le\frac{|t|^{2k+2}}{(2k+2)!}\sup_U|F_N^{(2k+2)}| .
+\]
+The right side contributes $O(v^{-k-1})$ in $L^q$, by~\eqref{eq:supF}. The odd terms integrate to zero. For the even terms we use
+\[
+\sqrt{\frac v{2\pi}}\int_\R\frac{(it)^{2j}}{(2j)!}e^{-vt^2/2}\,dt=\frac{(-1)^j}{2^jj!\,v^j},
+\]
+and the part of this integral over $|t|>t_0$ is $O(e^{-vt_0^2/4})$. Hence $\|L_N^\pm-A\|_q\le C_kv^{-k-1}$. Since $|Y_N-A|\le|L_N^--A|+|L_N^+-A|$, the same bound holds for $Y_N-A$. By Theorem~\ref{thm:limit}, replacing $F_N^{(2j)}(\gamma)$ by $F^{(2j)}(\gamma)$ costs $O(N^{-\eta})$ in $L^q$. All bounds are uniform in $\gamma\in J$.\qed
+
+\subsection{The law of the limit and the admissible box}\label{subsec:law}
+Here we prove that $F(\gamma)$ has the law of $(\alpha\lambda)^{-1}Z_\lambda^D(D)$. The convergence theorem of Biskup and Louidor is stated for admissible lattice approximations. These must satisfy the strict inequality $\dist_\infty(x/N,D^c)>1/N$ for all their points $x$~\cite[(1.26)]{Bis20}. The box $\{1,\dots,N-1\}^2$ does not satisfy it, since its outer points are at distance exactly $1/N$. The box $D_N=\{2,\dots,N-2\}^2$ does, and it satisfies~\cite[(1.27)]{Bis20}, since for each $\delta'>0$ it contains all $x\in\Z^2$ with $\dist_\infty(x/N,D^c)>\delta'$ once $N>2/\delta'$. So by~\cite[Corollary~2.9]{Bis20}, for every $0<\lambda<1$, the variable
+\[
+X_N=K_N(\gamma)^{-1}\#\{x\in D_N:h^{D_N}(x)\ge\gamma v_N\}
+\]
+converges in law to $(\alpha\lambda)^{-1}Z^D_\lambda(D)$, where $h^{D_N}$ is the DGFF on $D_N$.
+
+The box $D_N$ is a translate of $\{1,\dots,M-1\}^2$ with $M=N-2$. Hence $X_N$ has the law of $A_NY_M(\gamma_N')$, where $\gamma'_N=\gamma v_N/v_M$ and $A_N=K_M(\gamma'_N)/K_N(\gamma)$. A direct computation gives
+\begin{equation}\label{eq:AN}
+A_N=\frac{M^2}{N^2}\sqrt{\frac{v_N}{v_M}}\,\exp\Big\{\frac{g\gamma^2}2\,\frac{v_N}{v_M}\log\frac MN\Big\}=1+O(1/N),\qquad\gamma_N'-\gamma=O\Big(\frac1{Nv_N}\Big).
+\end{equation}
+Let $J_1\subset(0,\alpha)$ be a compact interval that contains $\gamma$ in its interior. Theorem~\ref{thm:main} on $J_1$ with $k=0$ is uniform in the level, so $\|Y_M(\gamma_N')-F(\gamma'_N)\|_q\to0$ with the exponent $q$ of $J_1$. By~\eqref{eq:supF}, $\|F(\gamma'_N)-F(\gamma)\|_q\to0$. So $A_NY_M(\gamma'_N)\to F(\gamma)$ in $L^q$, and $F(\gamma)$ has the law of $(\alpha\lambda)^{-1}Z^D_\lambda(D)$. This completes the proof of Theorem~\ref{thm:limit}.\qed
+
+\begin{remark}\label{rem:adm}
+The same computation shows that Theorem~\ref{thm:main}, and with it Theorem~\ref{thm:allp} and Corollary~\ref{cor:exact}, hold for the admissible box $\{2,\dots,N-2\}^2$ with the same coefficients. Its count, realized as $A_NY_{N-2}(\gamma'_N)$, has the expansion at scale $N-2$ and level $\gamma_N'$. By~\eqref{eq:AN} and the bounds on $F^{(2j+1)}$, going back to $N$ and $\gamma$ changes the expansion by $O(1/N)$ in norm.
+\end{remark}
+
+\begin{remark}\label{rem:slow}
+Biskup and Louidor allow levels $a_N$ for which $a_N/\log N$ converges to $\gamma g$, and arbitrary admissible approximations of $D$. In that generality no rate holds. For $\lambda<1/\sqrt2$ this is~\cite[Proposition~1.7]{Shm26}. Its proof compares means. It uses only $\E Y_N(\gamma)=\E F(\gamma)+O(1/v_N)$, locally uniformly in $\gamma$, the law of $F(\gamma)$, and $\E F''>0$ (Section~\ref{subsec:mean}). So by Theorems~\ref{thm:limit} and~\ref{thm:main} it applies for all $0<\lambda<1$.
+\end{remark}
+
+\section{Pathwise identification}\label{sec:path}
+
+\begin{proof}[Proof of Theorem~\ref{thm:path}]
+Fix $\gamma\in(0,\alpha)$ and put $\omega(x)=e^{\gamma^2b(x)/2}$ and $V_N(x)=\Var h_N(x)$ for $x\in D$. We first show that for every $N\ge2$, almost surely,
+\begin{equation}\label{eq:condlimit}
+\E[M(\gamma)\,|\,h_N]=\int_D\omega(x)\exp\Big\{\gamma h_N(x)-\frac{\gamma^2V_N(x)}2\Big\}dx .
+\end{equation}
+Let $m=kN$ and $x\in D$ with $x_m\in\Lambda_m$. Since $h_m-h_N$ is independent of $h_N$, the variance of $h_m(x_m)-h_N(x_m)$ is $G_m(x_m,x_m)-V_N(x_m)$, and
+\[
+\E\Big[e^{\gamma h_m(x_m)-\gamma^2v_m/2}\Big|h_N\Big]=e^{\gamma^2d_m(x_m)/2}\exp\Big\{\gamma h_N(x_m)-\frac{\gamma^2V_N(x_m)}2\Big\}.
+\]
+As $k\to\infty$ with $N$ fixed, $x_m\to x$ and $d_m(x_m)\to b(x)$ by~\eqref{eq:Gasym}, and the functions $h_N$ and $V_N$ are continuous. The right side is at most $C\exp\{\gamma\max h_N\}$. By~\eqref{eq:integral} and dominated convergence, $\E[M_{kN}(\gamma)|h_N]$ converges almost surely to the right side of~\eqref{eq:condlimit}. Since $M_{kN}(\gamma)\to M(\gamma)$ in $L^1$ by~\eqref{eq:rate}, the conditional expectations converge in $L^1$ to $\E[M(\gamma)|h_N]$. This proves~\eqref{eq:condlimit}.
+
+Now let $N=2^j$. The $\sigma$-fields generated by $h_{2^j}$ increase with $j$. Together they generate the $\sigma$-field of $\xi$ up to null sets, since $\bigcup_jS_{2^j}$ is dense in $H$. The variable $M(\gamma)$ is integrable and measurable with respect to $\xi$. By L\'evy's upward theorem, the left side of~\eqref{eq:condlimit} tends to $M(\gamma)$ almost surely. By~\eqref{eq:mun}, the right side is $\int_D\omega\,d\mu^{D,\gamma}_{n_j}$. The function $\omega$ is bounded and Borel, so it is a uniform limit of functions with finitely many values, and $\mu^{D,\gamma}_n(D)$ converges to a finite limit. Hence~\eqref{eq:mun} gives $\int_D\omega\,d\mu^{D,\gamma}_{n_j}\to\int_D\omega\,d\mu^{D,\gamma}_\infty$ almost surely. So $M(\gamma)=\int_D\omega\,d\mu_\infty^{D,\gamma}$ almost surely. Divide by $\sqrt{2\pi g}\,\gamma$. The second form of $F(\gamma)$ follows from $\gamma^2c_0/2=2c_0\lambda^2/g$ and $g\gamma^2/2=2\lambda^2$.
+\end{proof}
+
+The proof uses only that $M_N(\gamma)$ converges in $L^1$. The constant in the theorem is the constant $c$ of~\cite[(2.11)]{BL19} divided by $\alpha\lambda$, as one sees by comparing means in Theorem~\ref{thm:limit}(a) and (b).
+
+\section{Comparison with a larger square and all finite moments}\label{sec:moments}
+
+\subsection{A comparison inequality}
+Let $D'=(-1,2)^2$, so that $\overline D\subset D'$. Let $\xi'$ be the continuum free field on $D'$, defined like $\xi$. Let $h'_j$ be the field on $D'$ given by Definition~1.1 of~\cite{Shm26} transported from $D$ to $D'$ by $x\mapsto3x-(1,1)$, for the mesh with $2^j$ steps per side. The mesh width is $3\cdot2^{-j}$. The Dirichlet inner product is invariant under dilations, so $h_j'(x)$ has the law of $h_{2^j}((x+(1,1))/3)$. Let $\mu'^{\beta}_{n_j}$ and $\mu'^{\beta}_\infty$ be the measures~\eqref{eq:mun} for $D'$ and $\xi'$. By~\cite[Theorem~2.5]{BL19} the limit measure $Z$ of the level sets on $D'$ at the level that corresponds to $\beta$ has the law of $c\,\psi\,\mu'^{\beta}_\infty$ with a constant $c>0$ and a continuous function $\psi>0$, and by~\cite[Theorem~2.3]{BL19} the mean of $Z(A)$ is $c\int_A\psi$. Hence $\E\mu'^{\beta}_\infty(A)=|A|$. The same holds on $D$. The nonnegative martingale $\mu'^{\beta}_{n}(A)$ has the same mean and converges to $\mu'^{\beta}_\infty(A)$ almost surely, so it converges in $L^1$, and
+\begin{equation}\label{eq:closed}
+\mu'^{\beta}_{n_j}(A)=\E\big[\mu'^{\beta}_\infty(A)\,\big|\,h'_j\big],\qquad A\subset D\text{ Borel}.
+\end{equation}
+
+\begin{lemma}\label{lem:compare}
+There is $C_*<\infty$ with the following property. Let $N\ge2$ and let $j$ be such that $3N\le2^j<6N$. Let $X_N(x)$ be either $h_N(x)$ or $h_N(x_N)$, for $x\in D$. Then
+\begin{enumerate}
+\item[(a)] $0\le\Cov(X_N(x),X_N(y))\le\Cov(h'_j(x),h'_j(y))+C_*$ for all $x,y\in D$;
+\item[(b)] for $0<u\le u_+<\alpha$, every Borel set $A\subset D$ and every convex nondecreasing $\Phi:[0,\infty)\to[0,\infty)$ of at most linear growth, or $\Phi(s)=s^p$ with $p\ge1$,
+\[
+\E\Phi\Big(\int_Ae^{uX_N(x)-u^2\Var X_N(x)/2}\,dx\Big)\le\E\Phi\big(\Upsilon\mu'^{u_+}_\infty(A)\big),\qquad\Upsilon=e^{u_+\sqrt{C_*}\zeta-u_+^2C_*/2},
+\]
+where $\zeta$ is a standard normal variable independent of $\xi'$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The left covariance is a convex combination of values $G_N(w,w')$ with $|w-x|$ and $|w'-y|$ at most $\sqrt2/N$, where $G_N=0$ if a node lies on $\partial D$. So it is nonnegative. Since $1+N|x-y|\le(1+2\sqrt2)(1+N|w-w'|)$, \eqref{eq:Gupper} bounds it by $-g\log(|x-y|+1/N)+C$.
+
+For the lower bound let $n=2^j$, $\tilde x=(x+(1,1))/3$ and $\tilde y=(y+(1,1))/3$. These points lie in $[\frac13,\frac23]^2$. The covariance of $h'_j(x)$ and $h'_j(y)$ is a convex combination of values $G_n(w,w')$ with $w,w'$ within $\sqrt2/n$ of $\tilde x,\tilde y$. If $n$ is large, these nodes lie in $[\frac14,\frac34]^2$. By~\eqref{eq:Gasym}, $G_n(w,w)\ge g\log n-C$, and for $w\ne w'$
+\[
+G_n(w,w')\ge K(w,w')-C\ge-g\log|w-w'|-C .
+\]
+Since $n\ge3N$, in both cases $G_n(w,w')\ge-g\log(|x-y|+1/N)-C$. This proves (a) for large $N$. For bounded $N$ the left side of (a) is bounded and the covariance on the right is nonnegative.
+
+(b) Consider the Gaussian fields $uX_N(x)$ and $u_+(h_j'(x)+\sqrt{C_*}\zeta)$ on $D$, with $\zeta$ independent of $\xi'$. By (a) and $u\le u_+$, the covariance of the first is at most that of the second at every pair of points. Kahane's convexity inequality~\cite[Theorem~2.1]{RV14}, \cite{Kah85} says that then
+\begin{equation}\label{eq:kahane}
+\E\Phi\Big(\int_Ae^{uX_N-u^2\Var X_N/2}\,dx\Big)\le\E\Phi\Big(\Upsilon\int_Ae^{u_+h'_j-u_+^2\Var h'_j/2}\,dx\Big).
+\end{equation}
+It is stated in~\cite{RV14} for finite sums. The fields here are functions of finitely many Gaussian variables and are continuous on each square of a mesh. For the squares $Q_i$ of a fine common refinement of the two meshes and points $x_i\in Q_i$ we take the sums with the weights $|A\cap Q_i|$. They converge almost surely, and in every $L^p$ because the suprema of the fields have Gaussian tails. The integral on the right of~\eqref{eq:kahane} is $\mu'^{u_+}_{n_j}(A)$. By~\eqref{eq:closed} and Jensen's inequality given $h'_j$ and $\zeta$, the right side is at most $\E\Phi(\Upsilon\mu'^{u_+}_\infty(A))$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:allp}}
+Let $J$ and $p$ be as in the theorem. In terms of $u_+=\max J$ the condition is $p<4/(gu_+^2)$. Choose $p'>p$ and a compact interval $J''\subset(0,\alpha)$ with $\min J''=\min J$ and $u_1:=\max J''>u_+$ such that $p'<4/(gu_1^2)$. Let $q$ and $U$ be the exponent and the neighbourhood of Theorem~\ref{thm:limit} for $J''$. If $p\le q$ there is nothing to prove, by~\eqref{eq:supF} and Theorem~\ref{thm:main} on $J''$. Let $p>q$ and let $\theta\in(0,1)$ be given by $1/p=\theta/q+(1-\theta)/p'$.
+
+\emph{Step 1, exponential masses.} We claim
+\begin{equation}\label{eq:Mp}
+\sup_{N\ge2}\sup_{u\in J''}\|M_N(u)\|_{p'}<\infty,\qquad\sup_{u\in J''}\|F(u)\|_{p'}<\infty .
+\end{equation}
+By~\eqref{eq:integral} and $d_N\le C$, $M_N(u)\le C\int_De^{uh_N(x_N)-u^2\Var h_N(x_N)/2}\,dx$. By Lemma~\ref{lem:compare} with $\Phi(s)=s^{p'}$,
+\[
+\E M_N(u)^{p'}\le C\,\E\Upsilon^{p'}\,\E\mu'^{u_1}_\infty(D)^{p'} .
+\]
+In units where the logarithmic singularity of the covariance has coefficient one, the chaos parameter is $\sqrt g\,u_1$. On $D''=(-\frac12,\frac32)^2$ the covariance of $\xi'/\sqrt g$ is $-\log|x-y|$ plus a bounded continuous function, and the heat kernel decomposition of the Green function of $D'$ shows that it is of $\sigma$-positive type. By~\cite[Corollary~5]{Sha16} the chaos built from this decomposition has the law of $\mu'^{u_1}_\infty$ on $D''$. By~\cite[Theorem~2.11]{RV14}, the mass of the compact set $\overline D\subset D''$ has finite moments of all orders below $4/(gu_1^2)$. This proves the first bound, and the second follows by Fatou's lemma.
+
+\emph{Step 2, derivatives.} Let $j\ge1$ and let $n>j/\theta$ be an integer. There are real $a_0,\dots,a_{n-1}$ such that $\sum_{i<n}a_if(ih)=h^jf^{(j)}(0)$ for all polynomials $f$ of degree less than $n$ and all $h$. For $u\in J$ and small $h>0$ put $\Delta_h=h^{-j}\sum_{i<n}a_iF(u+ih)$, with $u+ih\in J''$. By Taylor's formula and~\eqref{eq:supF}, and by~\eqref{eq:Mp},
+\[
+\|\Delta_h-F^{(j)}(u)\|_q\le Ch^{n-j},\qquad\|\Delta_h\|_{p'}\le Ch^{-j} .
+\]
+By H\"older's inequality, $\|\Delta_h-\Delta_{h/2}\|_p\le Ch^{\theta(n-j)-(1-\theta)j}=Ch^{\theta n-j}$. This is summable over $h=h_02^{-i}$, $i\ge0$. So $\Delta_h$ converges in $L^p$ along this sequence. The limit is $F^{(j)}(u)$, by the first bound, and $\|F^{(j)}(u)\|_p$ is bounded uniformly in $u\in J$. The same argument applies with $p$ replaced by any exponent in $(p,p')$.
+
+\emph{Step 3, the count.} Since $\mathbf 1\{s\ge0\}\le e^{\gamma s}$, we have
+\begin{equation}\label{eq:YM}
+Y_N(\gamma)\le K_N(\gamma)^{-1}\sum_{x\in\Lambda_N}e^{\gamma h_N(x)-\gamma^2v}=\sqrt{\log N}\,M_N(\gamma).
+\end{equation}
+For $i\ge0$ let $R_i$ be the difference in~\eqref{eq:main} with $k=i$. Fix $p''\in(p,p')$ and let $1/p=\theta'/q+(1-\theta')/p''$. By Theorem~\ref{thm:main} on $J''$, $\|R_i\|_q\le C_iv^{-i-1}$. By~\eqref{eq:YM}, \eqref{eq:Mp} and Step~2, $\|R_i\|_{p''}\le C_i\sqrt{\log N}$. H\"older's inequality gives
+\[
+\|R_i\|_p\le C_i\,v^{-\theta'(i+1)}(\log N)^{(1-\theta')/2}.
+\]
+Given $k$, choose $i\ge k$ with $\theta'(i+1)-(1-\theta')/2\ge k+1$. Then $\|R_i\|_p\le Cv^{-k-1}$. The difference $R_k-R_i$ is a sum of terms $F^{(2l)}(\gamma)/v^l$ with $k<l\le i$ and constant coefficients, and by Step~2 its $L^p$ norm is $O(v^{-k-1})$ for $v\ge1$. For $N\le4$ all quantities are bounded in $L^p$. So $\|R_k\|_p\le C_kv^{-k-1}$, uniformly in $\gamma\in J$.\qed
+
+\subsection{The mean of the second derivative}\label{subsec:mean}
+Let $\gamma\in(0,\alpha)$. By Theorem~\ref{thm:limit}, $\E F''=(\E F)''$. Differentiating (a) twice under the integral, which is allowed since $b\le C$ and $\Re(z^2)>0$, we get
+\[
+\E F''(\gamma)=\frac1{\sqrt{2\pi g}\,\gamma}\int_De^{\gamma^2b(x)/2}\Big(\gamma^2b(x)^2-b(x)+\frac2{\gamma^2}\Big)dx .
+\]
+As a quadratic polynomial in $b(x)$ the bracket has the minimum $7/(4\gamma^2)>0$. So $\E F''(\gamma)\in(0,\infty)$.
+
+\subsection{Proof of Corollary~\ref{cor:exact}}
+Part (i) is Theorem~\ref{thm:allp} with $k=1$ and $J=\{\gamma\}$, enlarged to a short interval. Part (ii) follows by taking expectations and from Section~\ref{subsec:mean}.
+
+(iii) By Theorem~\ref{thm:limit}(b), $W_p$ is the distance between the laws of $Y_N(\gamma)$ and $F(\gamma)$, so $W_p\le\|Y_N(\gamma)-F(\gamma)\|_p$. This and (i) give the upper bound. Also $W_p\ge W_1\ge|\E Y_N(\gamma)-\E F(\gamma)|$, and (ii) gives the lower bound. If $p\ge1/\lambda^2=\kappa$, then $\E F(\gamma)^p=\infty$ by Theorem~\ref{thm:tail}(a), while $Y_N(\gamma)$ is bounded. So $W_p=\infty$. The proof of Theorem~\ref{thm:tail}(a) in Section~\ref{sec:tail} does not use this corollary.
+
+(iv) The argument is that of~\cite[Corollary~1.5(iv)]{Shm26}, with H\"older's inequality in place of the Cauchy--Schwarz inequality. Let $f\in C_c^\infty(D)$ with $f\ge0$ and $f\ne0$. For $t\ge0$ let $dQ_t/d\Pb=\exp\{t\xi(f)-t^2\langle f,f\rangle_\nabla/2\}$. By the Cameron--Martin theorem~\cite{CM44}, the law of $h_N$ under $Q_t$ is the law of $h_N+t\Pi_Nf$ under $\Pb$. Hence for $z\in U$, where $U$ is the neighbourhood of Theorem~\ref{thm:limit} for an interval around $\gamma$,
+\[
+\E_{Q_t}M_N(z)=\int_D\mathbf 1\{x_N\in\Lambda_N\}\exp\Big\{tz\,\Pi_Nf(x_N)+\frac{z^2d_N(x_N)}2\Big\}dx\longrightarrow\int_De^{tzf(x)+z^2b(x)/2}\,dx .
+\]
+The density $dQ_t/d\Pb$ has finite moments of all orders. So $\E_{Q_t}\sup_U|F_N''-F''|\to0$, by H\"older's inequality and Theorem~\ref{thm:limit}. Differentiating the limit of $z^{-1}\E_{Q_t}M_N(z)$ twice at $z=\gamma$, we get
+\[
+\sqrt{2\pi g}\,\gamma\,\E_{Q_t}F''(\gamma)=\int_De^{t\gamma f+\gamma^2b/2}\Big[\big(tf+\gamma b-\gamma^{-1}\big)^2+b+\gamma^{-2}\Big]dx .
+\]
+Outside the support of $f$ the integrand is positive and does not depend on $t$. On the support $b$ is bounded. So the bracket is negative only where $tf$ is bounded by a constant independent of $t$, and there the integrand is bounded below independently of $t$. On $\{f\ge\frac12\max f\}$ the integrand tends to infinity uniformly as $t\to\infty$. So $\E_{Q_t}F''(\gamma)\to\infty$. If $F''(\gamma)$ were equal to a constant $\Pb$-almost surely, it would be equal to the same constant $Q_t$-almost surely for all $t$, a contradiction.\qed
+
+\section{The upper tail}\label{sec:tail}
+
+Fix $0<\lambda<1$, $\gamma=\alpha\lambda$, $\kappa=1/\lambda^2=4/(g\gamma^2)$ and $\beta=\sqrt g\,\gamma=2\lambda$. Then $\kappa>1$ and $\kappa\beta^2=4$.
+
+\subsection{Wong's theorem in the present notation}
+The field $\xi/\sqrt g$ has covariance $K(x,y)/g=-\log|x-y|+f_D(x,y)$ with $f_D(x,y)=q_x(y)/g$. The function $f_D$ is symmetric, continuous on $D\times D$ and harmonic in each variable. So it is harmonic on $D\times D$ as a function of four real variables, and smooth. On the diagonal $f_D(x,x)=\log r_D(x)$. The measure $\mu^{D,\gamma}_\infty$ is the chaos of $\xi/\sqrt g$ with parameter $\beta$ and mean Lebesgue measure. Let $G$ be an open set with closure in $D$, and let $w\ge0$ be a bounded continuous function near $\overline G$ with $\int_Gw>0$. By~\cite[Corollary~1.2]{Won20},
+\begin{equation}\label{eq:wong}
+\lim_{t\to\infty}t^\kappa\,\Pb\Big(\int_Gw\,d\mu_\infty^{D,\gamma}>t\Big)=\Big(1-\frac1\kappa\Big)\overline C_{\beta,2}\int_Gr_D(x)^{2\kappa-2}\,w(x)^\kappa\,dx .
+\end{equation}
+In the notation of~\cite{Won20}, $d=2$ and $Q=\beta/2+2/\beta$. There the exponent of $e^{f_D(x,x)}$ is $\frac4\beta(Q-\beta)=2\kappa-2$, and with $\frac2\beta(Q-\beta)=\kappa-1$ the numerical factor is $(\kappa-1)/\kappa$. The same statement holds for $D'$ and $\mu'^{\gamma}_\infty$.
+
+By Theorem~\ref{thm:path}, $F(\gamma)=\int_Dw_D\,d\mu_\infty^{D,\gamma}$ with
+\[
+w_D(x)=\frac{e^{\gamma^2b(x)/2}}{\sqrt{2\pi g}\,\gamma}=\frac{e^{\gamma^2c_0/2}}{\sqrt{2\pi g}\,\gamma}\,r_D(x)^{\beta^2/2}.
+\]
+Since $2\kappa-2+\kappa\beta^2/2=2\kappa$, the right side of~\eqref{eq:wong} for $w=w_D$ is
+\[
+C_G:=\Big(1-\frac1\kappa\Big)\overline C_{\beta,2}\Big(\frac{e^{\gamma^2c_0/2}}{\sqrt{2\pi g}\,\gamma}\Big)^\kappa\int_Gr_D(x)^{2\kappa}\,dx .
+\]
+For Borel $A\subset D$ write $F_A=\int_Aw_D\,d\mu^{D,\gamma}_\infty$.
+
+\subsection{Strips at the boundary}
+Wong's theorem does not apply to $D$ itself, since $f_D(x,x)\to-\infty$ at $\partial D$. We show that strips near $\partial D$ contribute little.
+
+\begin{lemma}\label{lem:strip}
+There is $C$ such that for every open $S\subset D$ whose boundary has zero area,
+\[
+\limsup_{t\to\infty}t^\kappa\,\Pb(F_S>t)\le C|S| .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $w_+=\sup_Dw_D<\infty$ and $T=\mu'^{\gamma}_\infty(S)$. For $s>0$ apply Lemma~\ref{lem:compare}(b) with $u=u_+=\gamma$, $N=2^i$, $X_N=h_{2^i}$ and $\Phi(y)=(w_+y-s)_+$. The integral on its left is $\mu^{D,\gamma}_{n_i}(S)$, which converges almost surely to $\mu^{D,\gamma}_\infty(S)$. By Fatou's lemma,
+\[
+\E(F_S-s)_+\le\E(w_+\mu_\infty^{D,\gamma}(S)-s)_+\le\E(w_+\Upsilon T-s)_+ .
+\]
+Here $\Upsilon$ is independent of $T$ and has finite moments of all orders. By~\eqref{eq:wong} for $D'$ with $G=S$ and $w=1$, $t^\kappa\Pb(T>t)$ converges to a limit $c_S\le C|S|$, since $r_{D'}$ is bounded and $\kappa>1$. In particular $t^\kappa\Pb(T>t)\le C_S$ for all $t>0$. Conditioning on $\Upsilon$ and dominated convergence, with dominating function $C_S\Upsilon^\kappa$, give $t^\kappa\Pb(\Upsilon T>t)\to c_S\E\Upsilon^\kappa$. Integrating the tail,
+\[
+\E(w_+\Upsilon T-s)_+=\int_s^\infty\Pb(w_+\Upsilon T>y)\,dy\sim\frac{w_+^\kappa c_S\,\E\Upsilon^\kappa}{\kappa-1}\,s^{1-\kappa}\qquad(s\to\infty).
+\]
+Since $F_S-t/2\ge t/2$ on $\{F_S>t\}$, we have $\Pb(F_S>t)\le\frac2t\,\E(F_S-\frac t2)_+$. Take $s=t/2$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:tail}(a)}
+For $0<\epsilon<\frac12$ let $D_\epsilon=(\epsilon,1-\epsilon)^2$ and $S_\epsilon=D\setminus\overline{D_\epsilon}$. Then $F(\gamma)=F_{D_\epsilon}+F_{S_\epsilon}$ almost surely, because $\partial D_\epsilon$ has zero area and $\E\mu^{D,\gamma}_\infty(dx)=dx$. For $0<\theta<1$,
+\[
+\Pb(F_{D_\epsilon}>t)\le\Pb(F(\gamma)>t)\le\Pb(F_{D_\epsilon}>(1-\theta)t)+\Pb(F_{S_\epsilon}>\theta t).
+\]
+Multiply by $t^\kappa$ and let $t\to\infty$. By~\eqref{eq:wong} and Lemma~\ref{lem:strip}, all limit points of $t^\kappa\Pb(F(\gamma)>t)$ lie between $C_{D_\epsilon}$ and $(1-\theta)^{-\kappa}C_{D_\epsilon}+C\theta^{-\kappa}|S_\epsilon|$. Let $\epsilon\to0$ and then $\theta\to0$. Since $C_{D_\epsilon}\to C_D(\gamma)$ by monotone convergence, the claim follows. The integral $\int_Dr_D^{2\kappa}$ is positive, and finite because $r_D$ is bounded.\qed
+
+\subsection{Proof of Theorem~\ref{thm:tail}(b)}
+Fix $\theta\in(0,1)$. Choose $p\in[1,\kappa)$ with $\ell(\kappa-p)<p$. By Theorem~\ref{thm:allp} with $k=0$, $\|Y_N(\gamma)-F(\gamma)\|_p\le Cv_N^{-1}$. By Markov's inequality and $t_N\le(\log N)^\ell$,
+\[
+t_N^\kappa\,\Pb\big(|Y_N(\gamma)-F(\gamma)|>\theta t_N\big)\le C_\theta\,v_N^{-p}t_N^{\kappa-p}\le C_\theta(\log N)^{\ell(\kappa-p)-p}\longrightarrow0 .
+\]
+Hence
+\[
+\Pb(F(\gamma)>(1+\theta)t_N)-o(t_N^{-\kappa})\le\Pb(Y_N(\gamma)>t_N)\le\Pb(F(\gamma)>(1-\theta)t_N)+o(t_N^{-\kappa}).
+\]
+By part (a), all limit points of $t_N^\kappa\Pb(Y_N(\gamma)>t_N)$ lie between $(1+\theta)^{-\kappa}C_D(\gamma)$ and $(1-\theta)^{-\kappa}C_D(\gamma)$. Let $\theta\to0$.\qed
+
+\section*{Open problems}
+
+\begin{enumerate}
+\item \emph{Other domains.} Do the results hold on domains with a curved boundary, or on polygons with reentrant corners? The proof stops at Lemma~\ref{lem:cov}. The formula for the mixed covariance uses the nested spaces $S_N\subset S_{kN}$, which are not available for a curved boundary. At a reentrant corner $q_x$ is not smooth up to $\partial D$, and~\eqref{eq:Gasym} fails near the corner.
+\item \emph{Point measures.} Biskup and Louidor prove convergence of the point measures of scaled positions, centred heights and local shapes $\{h(x)-h(x+z)\}_{z}$~\cite[Theorem~2.1]{BL19}. For the product of a Lipschitz function of the position and a smooth function of the height with compact support, the proof above gives an expansion in $1/\log N$. In~\eqref{eq:inv} the factor $m_\pm(z)/z$ is replaced by the Laplace transform of the function of the height, which is integrable in $t$, and the function of the position is a weight in $M_N$. Is there an expansion when the test function also depends on the local shape? The conditional mean in Section~\ref{sec:twomeshes} is then no longer explicit.
+\item \emph{The constant in the Wasserstein distance.} Theorem~\ref{thm:main} with $k=1$, tested against continuously differentiable functions with Lipschitz constant $1$, gives
+\[
+\liminf_{N\to\infty}v_NW_1\ge\tfrac12\E\big|\E[F''(\gamma)\,|\,F(\gamma)]\big|,
+\]
+which is at least $\frac12\E F''(\gamma)$. We expect convergence to this lower bound. Is $\E[F''(\gamma)\,|\,F(\gamma)]\ge0$ almost surely, so that the constant is $\frac12\E F''(\gamma)$? We do not know whether $\Pb(F''(\gamma)<0)>0$, since the argument for part (iv) controls only means.
+\item \emph{Larger thresholds.} Does $\Pb(Y_N(\gamma)>t_N)\sim C_D(\gamma)t_N^{-\kappa}$ hold whenever $t_N\to\infty$ and $\log t_N=o(\sqrt{\log N})$? The proof compares $Y_N$ with $F$ up to an error of order $1/\log N$ in $L^p$, $p<\kappa$. This error is not small enough when $t_N$ grows faster than every power of $\log N$. For $t_N=N^\epsilon$ the exponent of~\cite[Theorem~4.1]{AHS19} is $\epsilon/(\lambda^2-\epsilon/2)=\epsilon\kappa+\epsilon^2\kappa^2/2+O(\epsilon^3)$. So the asymptotics fail for some sequences with $\log t_N=o(\log N)$. The second term suggests the additional factor $\exp\{-\kappa^2(\log t_N)^2/(2\log N)\}$, which tends to $1$ in the range of the question.
+\item \emph{The critical level.} How do the constants in Theorem~\ref{thm:main} behave as $\lambda\uparrow1$, and what replaces the expansion at levels with $\lambda=\lambda_N\to1$? In the proof $p\to1$ as $\lambda\uparrow1$, so $\sigma\to0$ in~\eqref{eq:idea} and the polynomial rate is lost.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, retrieve one another's results, and audit each other's work. For more on both, see~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+No data or computer programs are used in the proofs. The research notes were kept in Math Brain, which has a public snapshot with its code at {\urlstyle{same}\url{https://github.com/yspennstate/math-brain-public}}~\cite{MathBrainRepo}.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Convex Nexus Capital and has a management role there. This entity is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems, as part of a broader research project on the use of AI to prove open problems. AI agents produced the proofs. An agent running Anthropic's Claude wrote the text and produced the proofs of Theorems~\ref{thm:path} and~\ref{thm:allp} in the form given here. AI readers checked the arguments behind Theorems~\ref{thm:limit}, \ref{thm:main} and~\ref{thm:tail} in the form of research notes, and two other AI agents read all proofs of this paper. No proof assistant was used, and no mathematician has yet checked the proofs. The limit theorem for intermediate level sets and the identification of its limit are due to Biskup and Louidor~\cite{BL19,Bis20}. The realization of the DGFF by piecewise linear projection is due to Sheffield~\cite{She07}. The moment inequality in Section~\ref{sec:centering} is due to von Bahr and Esseen~\cite{vBE65}, and the comparison inequality in Section~\ref{sec:moments} to Kahane~\cite{Kah85}. The tail theorem for multiplicative chaos is due to Wong~\cite{Won20}. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+\begin{thebibliography}{99}
+
+\bibitem{AHS19}
+E.~A\"{\i}d\'ekon, Y.~Hu and Z.~Shi,
+\emph{Large deviations for level sets of a branching Brownian motion and Gaussian free fields},
+J.\ Math.\ Sci.\ \textbf{238} (2019), no.~4, 348--365. \url{https://doi.org/10.1007/s10958-019-04243-8}. Theorem numbers refer to arXiv:1710.00348v2.
+
+\bibitem{AJKS11}
+K.~Astala, P.~Jones, A.~Kupiainen and E.~Saksman,
+\emph{Random conformal weldings},
+Acta Math.\ \textbf{207} (2011), no.~2, 203--254. \url{https://doi.org/10.1007/s11511-012-0069-3}
+
+\bibitem{vBE65}
+B.~von Bahr and C.-G.~Esseen,
+\emph{Inequalities for the $r$th absolute moment of a sum of random variables, $1\le r\le2$},
+Ann.\ Math.\ Statist.\ \textbf{36} (1965), no.~1, 299--303. \url{https://doi.org/10.1214/aoms/1177700291}
+
+\bibitem{Big92}
+J.~D.~Biggins,
+\emph{Uniform convergence of martingales in the branching random walk},
+Ann.\ Probab.\ \textbf{20} (1992), no.~1, 137--151. \url{https://doi.org/10.1214/aop/1176989921}
+
+\bibitem{Bis20}
+M.~Biskup,
+\emph{Extrema of the two-dimensional discrete Gaussian free field},
+in: M.~Barlow and G.~Slade (eds.), Random Graphs, Phase Transitions, and the Gaussian Free Field, Springer Proc.\ Math.\ Stat.\ \textbf{304}, Springer, Cham, 2020, 163--407. \url{https://doi.org/10.1007/978-3-030-32011-9_3}. Numbering refers to arXiv:1712.09972v4.
+
+\bibitem{BL19}
+M.~Biskup and O.~Louidor,
+\emph{On intermediate level sets of two-dimensional discrete Gaussian free field},
+Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{55} (2019), no.~4, 1948--1987. \url{https://doi.org/10.1214/18-AIHP939}. Numbering refers to arXiv:1612.01424v1.
+
+\bibitem{CM24}
+X.~Chen and H.~Ma,
+\emph{Branching Brownian motion conditioned on large level sets},
+arXiv:2409.16104 (2024).
+
+\bibitem{CM44}
+R.~H.~Cameron and W.~T.~Martin,
+\emph{Transformations of Wiener integrals under translations},
+Ann.\ of Math.\ (2) \textbf{45} (1944), 386--396. \url{https://doi.org/10.2307/1969276}
+
+\bibitem{Dav06}
+O.~Daviaud,
+\emph{Extremes of the discrete two-dimensional Gaussian free field},
+Ann.\ Probab.\ \textbf{34} (2006), no.~3, 962--986. \url{https://doi.org/10.1214/009117906000000061}
+
+\bibitem{GL18}
+Z.~Gao and Q.~Liu,
+\emph{Second and third orders asymptotic expansions for the distribution of particles in a branching random walk with a random environment in time},
+Bernoulli \textbf{24} (2018), no.~1, 772--800. \url{https://doi.org/10.3150/16-BEJ895}
+
+\bibitem{GK17}
+R.~Gr\"ubel and Z.~Kabluchko,
+\emph{Edgeworth expansions for profiles of lattice branching random walks},
+Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{53} (2017), no.~4, 2103--2134. \url{https://doi.org/10.1214/16-AIHP785}
+
+\bibitem{HRS23}
+H.~Hou, Y.-X.~Ren and R.~Song,
+\emph{Asymptotic expansion for additive measure of branching Brownian motion},
+preprint, 2023, arXiv:2310.18632.
+
+\bibitem{Jeg26}
+A.~Jego,
+\emph{Derivatives of Gaussian multiplicative chaos},
+preprint, 2026, arXiv:2601.19614.
+
+\bibitem{JLW24}
+J.~Junnila, G.~Lambert and C.~Webb,
+\emph{Multiplicative chaos measures from thick points of log-correlated fields},
+Comm.\ Pure Appl.\ Math.\ \textbf{77} (2024), no.~11, 4212--4286. \url{https://doi.org/10.1002/cpa.22205}
+
+\bibitem{JSW19}
+J.~Junnila, E.~Saksman and C.~Webb,
+\emph{Decompositions of log-correlated fields with applications},
+Ann.\ Appl.\ Probab.\ \textbf{29} (2019), no.~6, 3786--3820. \url{https://doi.org/10.1214/19-AAP1492}. Theorem numbers refer to arXiv:1808.06838.
+
+\bibitem{KMS17}
+Z.~Kabluchko, A.~Marynych and H.~Sulzbach,
+\emph{General Edgeworth expansions with applications to profiles of random trees},
+Ann.\ Appl.\ Probab.\ \textbf{27} (2017), no.~6, 3478--3524. \url{https://doi.org/10.1214/17-AAP1285}
+
+\bibitem{Kah85}
+J.-P.~Kahane,
+\emph{Sur le chaos multiplicatif},
+Ann.\ Sci.\ Math.\ Qu\'ebec \textbf{9} (1985), no.~2, 105--150.
+
+\bibitem{RV14}
+R.~Rhodes and V.~Vargas,
+\emph{Gaussian multiplicative chaos and applications: a review},
+Probab.\ Surv.\ \textbf{11} (2014), 315--392. \url{https://doi.org/10.1214/13-PS218}. Theorem numbers refer to arXiv:1305.6221v1.
+
+\bibitem{Sha16}
+A.~Shamov,
+\emph{On Gaussian multiplicative chaos},
+J.\ Funct.\ Anal.\ \textbf{270} (2016), no.~9, 3224--3261. \url{https://doi.org/10.1016/j.jfa.2016.03.001}. Numbering refers to arXiv:1407.4418v4.
+
+\bibitem{She07}
+S.~Sheffield,
+\emph{Gaussian free fields for mathematicians},
+Probab.\ Theory Related Fields \textbf{139} (2007), 521--541. \url{https://doi.org/10.1007/s00440-006-0050-1}. Section numbers refer to arXiv:math/0312099.
+
+\bibitem{Shm26}
+Y.~Shmalo,
+\emph{A second-order expansion and the $1/\log N$ rate for the size of intermediate level sets of the 2D DGFF on a square},
+preprint, 2026, \url{https://github.com/yspennstate/dgff-intermediate-level-sets-log-rate}. \url{https://doi.org/10.5281/zenodo.25007610}
+
+\bibitem{ShmLow}
+Y.~Shmalo,
+\emph{Small level sets and small masses of the planar Gaussian free field},
+preprint, 2026, \url{https://github.com/yspennstate/dgff-small-level-sets-and-small-masses}.
+
+\bibitem{Won20}
+M.~D.~Wong,
+\emph{Universal tail profile of Gaussian multiplicative chaos},
+Probab.\ Theory Related Fields \textbf{177} (2020), no.~3--4, 711--746. \url{https://doi.org/10.1007/s00440-020-00960-3}. Theorem numbers refer to arXiv:1902.04054v2.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\appendix
+\section{Notation}
+
+\begin{center}
+\begin{tabular}{lll}
+Symbol & Meaning & Where\\
+\hline
+$D$, $D'$ & $(0,1)^2$, $(-1,2)^2$ & Sections~\ref{sec:intro}, \ref{sec:moments}\\
+$G_N$, $h_N$ & lattice Green function, DGFF & Section~\ref{sec:intro}\\
+$g$, $v_N$, $\alpha$ & $2/\pi$, $g\log N$, $2/\sqrt g$ & Section~\ref{sec:intro}\\
+$\gamma=\alpha\lambda$ & level parameter & Section~\ref{sec:intro}\\
+$Y_N$, $K_N$ & normalized count, its normalization & Section~\ref{sec:intro}\\
+$M_N$, $F_N$; $M$, $F$ & exponential masses; their limits & \eqref{eq:mass}, Section~\ref{sec:expansion}\\
+$b$, $r_D$, $c_0$ & limit of $G_N(x,x)-v_N$, conformal radius, constant & Section~\ref{sec:intro}\\
+$S_N$, $\xi$ & piecewise affine functions, continuum field & Section~\ref{sec:intro}\\
+$\mu^{D,\gamma}_\infty$ & multiplicative chaos of $\xi$ & \eqref{eq:mun}\\
+$d_N$, $K$, $q_x$ & $G_N(x,x)-v_N$, continuum Green function, its regular part & Section~\ref{sec:quoted}\\
+$J'$, $\gamma_-$, $\Gamma$ & enlarged interval, its end points & Section~\ref{subsec:param}\\
+$p$, $a$, $\sigma$, $r$ & moment, box exponent, gain, box side $N^{a-1}$ & Section~\ref{subsec:param}\\
+$\cL_N$, $\cB_m$ & lines, $\sigma$-field of $h_m$ on the lines & Section~\ref{subsec:param}\\
+$B_m$, $h_m^{\loc}$ & harmonic part and local part of $h_m$ & Section~\ref{subsec:param}\\
+$s_m$, $V_m^{\loc}$ & variances of $B_m$ and $h_m^{\loc}$ & Section~\ref{subsec:param}\\
+$U_N(\gamma,t)$ & $e^{-v_Nt^2/2}M_N(\gamma+it)$ & \eqref{eq:U}\\
+$\delta$, $\varepsilon$ & distances to the lines and to $\partial D$ & Section~\ref{sec:twomeshes}\\
+$H_Q$ & harmonic extension of $K$ from $\partial Q$ into the box $Q$ & Section~\ref{sec:twomeshes}\\
+$\kappa$, $C_D(\gamma)$ & tail exponent $1/\lambda^2$, tail constant & Theorem~\ref{thm:tail}\\
+$w_D$, $F_A$ & density of $F(\gamma)$ and mass of $A$ & Section~\ref{sec:tail}
+\end{tabular}
+\end{center}
+
+\end{document}
