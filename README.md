@@ -1,5 +1,7 @@
 # Intermediate level sets of the planar discrete Gaussian free field at every subcritical level
 
+Zenodo: [doi:10.5281/zenodo.25627142](https://doi.org/10.5281/zenodo.25627142) (all versions).
+
 Yitzchak Shmalo
 
 Take the discrete Gaussian free field on a square of side N with zero boundary values, and count the sites where it exceeds a fixed fraction λ of its typical maximum, 0 < λ < 1. Biskup and Louidor proved that the normalized count converges in law to the mass of a Liouville quantum gravity measure. The paper studies how fast.
