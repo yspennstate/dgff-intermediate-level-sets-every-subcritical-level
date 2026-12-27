@@ -1,5 +1,7 @@
 # Intermediate level sets of the planar discrete Gaussian free field at every subcritical level
 
+[Paper (PDF)](paper/main.pdf)
+
 Zenodo: [doi:10.5281/zenodo.25627142](https://doi.org/10.5281/zenodo.25627142) (all versions).
 
 Yitzchak Shmalo
